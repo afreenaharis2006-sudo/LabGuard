@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LabGuard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <div>
+                <h2>LabGuard</h2>
+                <small>Laboratory Management</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+            <a href="{{ url_for('equipment_page') }}">⚙ Equipment</a>
+            <a href="{{ url_for('reports_page') }}">⚠ Fault Reports</a>
+            <a href="{{ url_for('maintenance_page') }}">🔧 Maintenance</a>
+            <a href="{{ url_for('safety_page') }}">✓ Safety Inspection</a>
+            <a href="{{ url_for('inventory_page') }}">▤ Inventory</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Smart Laboratory System</p>
+            <a href="{{ url_for('logout') }}">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div>
+                <h3>{% block heading %}Dashboard{% endblock %}</h3>
+                <small>Laboratory Maintenance & Safety Tracker</small>
+            </div>
+            <div class="user-info">
+                <span>Administrator</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inventory | LabGuard{% endblock %}
+{% block heading %}Spare Parts Inventory{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <h3>Add Inventory Item</h3>
+
+    <form method="POST" class="data-form">
+        <div class="form-grid">
+            <div>
+                <label>Part Name *</label>
+                <input name="part_name" required placeholder="Example: Fuse">
+            </div>
+            <div>
+                <label>Part Code *</label>
+                <input name="part_code" required placeholder="Example: SP-004">
+            </div>
+            <div>
+                <label>Quantity *</label>
+                <input type="number" name="quantity" min="0" required>
+            </div>
+            <div>
+                <label>Minimum Quantity *</label>
+                <input type="number" name="minimum_quantity" min="0" required>
+            </div>
+        </div>
+        <button type="submit" class="btn primary">Add Inventory Item</button>
+    </form>
+</div>
+
+<div class="panel table-panel">
+    <h3>Inventory Stock</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Part Name</th>
+                    <th>Part Code</th>
+                    <th>Available Quantity</th>
+                    <th>Minimum Quantity</th>
+                    <th>Stock Status</th>
+                    <th>Update Stock</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for x in items %}
+                <tr>
+                    <td>{{ x.part_name }}</td>
+                    <td>{{ x.part_code }}</td>
+                    <td>{{ x.quantity }}</td>
+                    <td>{{ x.minimum_quantity }}</td>
+                    <td>
+                        {% if x.quantity <= x.minimum_quantity %}
+                            <span class="status-badge damaged">Low Stock</span>
+                        {% else %}
+                            <span class="status-badge working">Available</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('inventory_update', item_id=x.id) }}" class="inline-form">
+                            <input type="number" name="quantity" min="0" value="{{ x.quantity }}" required>
+                            <input type="number" name="minimum_quantity" min="0" value="{{ x.minimum_quantity }}" required>
+                            <button class="btn small primary" type="submit">Update</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('inventory_delete', item_id=x.id) }}" onsubmit="return confirm('Delete this inventory item?')">
+                            <button class="btn small danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="empty-state">No inventory items available.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

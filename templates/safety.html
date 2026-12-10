@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}Safety Inspection | LabGuard{% endblock %}
+{% block heading %}Laboratory Safety Inspection{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <h3>Record Safety Inspection</h3>
+
+    <form method="POST" class="data-form">
+        <div class="form-grid">
+            <div>
+                <label>Laboratory / Area *</label>
+                <input name="area" required placeholder="Example: Electronics Lab">
+            </div>
+            <div>
+                <label>Checklist Item *</label>
+                <input name="checklist_item" required placeholder="Example: Fire extinguisher available">
+            </div>
+            <div>
+                <label>Inspection Result *</label>
+                <select name="result" required>
+                    <option value="Pass">Pass</option>
+                    <option value="Fail">Fail</option>
+                    <option value="Needs Attention">Needs Attention</option>
+                </select>
+            </div>
+            <div>
+                <label>Inspector *</label>
+                <input name="inspector" required placeholder="Inspector name">
+            </div>
+            <div>
+                <label>Inspection Date *</label>
+                <input type="date" name="inspection_date" required>
+            </div>
+            <div class="full-span">
+                <label>Remarks</label>
+                <textarea name="remarks" rows="3" placeholder="Enter observations..."></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn primary">Save Inspection</button>
+    </form>
+</div>
+
+<div class="panel table-panel">
+    <h3>Safety Inspection History</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Area</th>
+                    <th>Checklist Item</th>
+                    <th>Result</th>
+                    <th>Inspector</th>
+                    <th>Date</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in records %}
+                <tr>
+                    <td>{{ r.area }}</td>
+                    <td>{{ r.checklist_item }}</td>
+                    <td>
+                        <span class="status-badge {{ r.result|lower|replace(' ', '-') }}">
+                            {{ r.result }}
+                        </span>
+                    </td>
+                    <td>{{ r.inspector }}</td>
+                    <td>{{ r.inspection_date }}</td>
+                    <td>{{ r.remarks }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="empty-state">No inspections recorded yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

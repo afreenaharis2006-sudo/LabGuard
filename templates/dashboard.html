@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | LabGuard{% endblock %}
+{% block heading %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="welcome-row">
+    <div>
+        <h2>Welcome to LabGuard 👋</h2>
+        <p>Monitor laboratory equipment, maintenance and safety.</p>
+    </div>
+    <a href="{{ url_for('equipment_add') }}" class="btn primary">+ Add Equipment</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span>Total Equipment</span>
+        <h2>{{ stats.total }}</h2>
+        <small>Registered assets</small>
+    </div>
+    <div class="stat-card green">
+        <span>Working Equipment</span>
+        <h2>{{ stats.working }}</h2>
+        <small>Operational assets</small>
+    </div>
+    <div class="stat-card red">
+        <span>Damaged Equipment</span>
+        <h2>{{ stats.damaged }}</h2>
+        <small>Needs attention</small>
+    </div>
+    <div class="stat-card orange">
+        <span>Under Maintenance</span>
+        <h2>{{ stats.maintenance }}</h2>
+        <small>Service in progress</small>
+    </div>
+    <div class="stat-card blue">
+        <span>Pending Reports</span>
+        <h2>{{ stats.pending }}</h2>
+        <small>Unresolved reports</small>
+    </div>
+    <div class="stat-card purple">
+        <span>Low Stock Items</span>
+        <h2>{{ stats.low_stock }}</h2>
+        <small>Inventory alerts</small>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="panel">
+        <h3>Equipment Status</h3>
+        <canvas id="equipmentChart"></canvas>
+    </div>
+
+    <div class="panel">
+        <h3>Recent Fault Reports</h3>
+        {% if reports %}
+            {% for report in reports %}
+            <div class="report-item">
+                <div>
+                    <strong>{{ report.equipment_name }}</strong>
+                    <p>{{ report.issue }}</p>
+                    <small>Reported by {{ report.reporter }}</small>
+                </div>
+                <span class="status-badge {{ report.status|lower|replace(' ', '-') }}">
+                    {{ report.status }}
+                </span>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-state">No fault reports available.</p>
+        {% endif %}
+        <a href="{{ url_for('reports_page') }}" class="text-link">View all reports →</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const equipmentStats = {{ [
+    stats.working,
+    stats.damaged,
+    stats.maintenance
+]|tojson }};
+
+new Chart(document.getElementById('equipmentChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Working', 'Damaged', 'Maintenance'],
+        datasets: [{
+            data: equipmentStats,
+            backgroundColor: ['#16a36a', '#e34b55', '#ed9b35'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'bottom' }
+        }
+    }
+});
+</script>
+{% endblock %}

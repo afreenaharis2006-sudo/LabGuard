@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Maintenance | LabGuard{% endblock %}
+{% block heading %}Maintenance Management{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <h3>Schedule Maintenance</h3>
+
+    <form method="POST" class="data-form">
+        <div class="form-grid">
+            <div>
+                <label>Equipment *</label>
+                <select name="equipment_id" required>
+                    <option value="">Select equipment</option>
+                    {% for x in items %}
+                    <option value="{{ x.id }}">{{ x.asset_code }} - {{ x.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Technician *</label>
+                <input name="technician" required placeholder="Technician name">
+            </div>
+            <div>
+                <label>Service Date *</label>
+                <input type="date" name="service_date" required>
+            </div>
+            <div>
+                <label>Next Due Date</label>
+                <input type="date" name="next_due">
+            </div>
+            <div>
+                <label>Cost</label>
+                <input type="number" name="cost" min="0" step="0.01" value="0">
+            </div>
+            <div class="full-span">
+                <label>Maintenance Description *</label>
+                <textarea name="description" rows="3" required placeholder="Describe the maintenance work..."></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn primary">Save Maintenance Record</button>
+    </form>
+</div>
+
+<div class="panel table-panel">
+    <h3>Maintenance History</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Equipment</th>
+                    <th>Description</th>
+                    <th>Technician</th>
+                    <th>Service Date</th>
+                    <th>Cost</th>
+                    <th>Next Due</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in records %}
+                <tr>
+                    <td>{{ r.equipment_name }}</td>
+                    <td>{{ r.description }}</td>
+                    <td>{{ r.technician }}</td>
+                    <td>{{ r.service_date }}</td>
+                    <td>₹{{ "%.2f"|format(r.cost or 0) }}</td>
+                    <td>{{ r.next_due or 'Not scheduled' }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="empty-state">No maintenance records available.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

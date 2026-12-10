@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}Fault Reports | LabGuard{% endblock %}
+{% block heading %}Fault Reports{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <h3>Report Equipment Fault</h3>
+
+    <form method="POST" class="data-form">
+        <div class="form-grid">
+            <div>
+                <label>Equipment *</label>
+                <select name="equipment_id" required>
+                    <option value="">Select equipment</option>
+                    {% for x in items %}
+                    <option value="{{ x.id }}">{{ x.asset_code }} - {{ x.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Reported By *</label>
+                <input name="reporter" required placeholder="Enter your name">
+            </div>
+            <div>
+                <label>Issue *</label>
+                <input name="issue" required placeholder="Example: Power failure">
+            </div>
+            <div>
+                <label>Priority</label>
+                <select name="priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                    <option>Critical</option>
+                </select>
+            </div>
+            <div class="full-span">
+                <label>Description</label>
+                <textarea name="description" rows="3" placeholder="Describe the problem..."></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn primary">Submit Report</button>
+    </form>
+</div>
+
+<div class="panel table-panel">
+    <h3>All Fault Reports</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Equipment</th>
+                    <th>Issue</th>
+                    <th>Reporter</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in reports %}
+                <tr>
+                    <td>{{ r.equipment_name }}</td>
+                    <td>
+                        <strong>{{ r.issue }}</strong>
+                        <small class="table-description">{{ r.description }}</small>
+                    </td>
+                    <td>{{ r.reporter }}</td>
+                    <td>{{ r.priority }}</td>
+                    <td><span class="status-badge {{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span></td>
+                    <td>
+                        <form method="POST" action="{{ url_for('report_status', report_id=r.id) }}" class="inline-form">
+                            <select name="status">
+                                {% for s in ['Pending', 'In Progress', 'Resolved'] %}
+                                <option value="{{ s }}" {% if r.status == s %}selected{% endif %}>{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn small primary" type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="empty-state">No fault reports available.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

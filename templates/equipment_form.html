@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | LabGuard{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <h3>{{ page_title }}</h3>
+
+    <form method="POST" class="data-form">
+        <div class="form-grid">
+            <div>
+                <label>Asset Code *</label>
+                <input name="asset_code" required value="{{ item.asset_code if item else '' }}">
+            </div>
+            <div>
+                <label>Equipment Name *</label>
+                <input name="name" required value="{{ item.name if item else '' }}">
+            </div>
+            <div>
+                <label>Category *</label>
+                <input name="category" required value="{{ item.category if item else '' }}">
+            </div>
+            <div>
+                <label>Laboratory *</label>
+                <input name="lab" required value="{{ item.lab if item else '' }}">
+            </div>
+            <div>
+                <label>Location</label>
+                <input name="location" value="{{ item.location if item else '' }}">
+            </div>
+            <div>
+                <label>Status</label>
+                <select name="status">
+                    {% for s in ['Working', 'Damaged', 'Maintenance'] %}
+                    <option value="{{ s }}" {% if item and item.status == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Next Service Date</label>
+                <input type="date" name="next_service" value="{{ item.next_service if item else '' }}">
+            </div>
+            <div class="full-span">
+                <label>Notes</label>
+                <textarea name="notes" rows="4">{{ item.notes if item else '' }}</textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn primary">Save Equipment</button>
+            <a href="{{ url_for('equipment_page') }}" class="btn secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
