@@ -63,9 +63,8 @@ records, reported faults and safety inspections.
 - git tag
 
 ### Conclusion
-LabGuard helps organize laboratory maintenance,
-equipment tracking and safety-related records
-through a centralized web application.
+LabGuard is a smart web application for managing
+laboratory equipment, maintenance and safety.
 ### Future Enhancements
 - Add automated maintenance reminders.
 - Improve laboratory safety monitoring.
