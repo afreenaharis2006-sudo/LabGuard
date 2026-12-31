@@ -66,3 +66,7 @@ records, reported faults and safety inspections.
 LabGuard helps organize laboratory maintenance,
 equipment tracking and safety-related records
 through a centralized web application.
+### Future Enhancements
+- Add automated maintenance reminders.
+- Improve laboratory safety monitoring.
+- Generate equipment maintenance reports.
